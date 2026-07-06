@@ -23,9 +23,9 @@ const router = createBrowserRouter([
                 Component: Home
             },
             {
-                path:'/jobs/:id',
+                path: '/jobs/:id',
                 Component: JobDetails,
-                loader: ({params}) => fetch(`http://localhost:3000/jobs/${params.id}`)
+                loader: ({ params }) => fetch(`https://career-code-server-azure.vercel.app/jobs/${params.id}`)
             },
             {
                 path: 'jobApply/:id',
@@ -37,7 +37,7 @@ const router = createBrowserRouter([
             },
 
             {
-                path:'addJob',
+                path: 'addJob',
                 element: <PrivateRoute><AddJob></AddJob></PrivateRoute>
             },
             {
@@ -47,7 +47,7 @@ const router = createBrowserRouter([
             {
                 path: 'applications/:job_id',
                 element: <PrivateRoute><ViewApplications></ViewApplications></PrivateRoute>,
-                loader: ({params}) => fetch(`http://localhost:3000/applications/job/${params.job_id}`)
+                loader: ({ params }) => fetch(`https://career-code-server-azure.vercel.app/applications/job/${params.job_id}`)
             },
             {
                 path: 'register',

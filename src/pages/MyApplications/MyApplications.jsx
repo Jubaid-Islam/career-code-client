@@ -2,11 +2,14 @@ import React, { Suspense } from 'react';
 import ApplicationStats from './ApplicationStats';
 import ApplicationList from './ApplicationList';
 import useAuth from '../../hooks/useAuth';
-import { myApplicationsPromise } from '../../api/applicstionsApi';
+import useApplicationApi from '../../api/useApplicationApi';
+
 
 const MyApplications = () => {
-
     const { user } = useAuth();
+    const {myApplicationsPromise} = useApplicationApi()
+
+    // console.log('token -', user.accessToken);
 
     return (
         <div>

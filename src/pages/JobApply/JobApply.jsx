@@ -27,17 +27,17 @@ const JobApply = () => {
             resume
         }
 
-        axios.post('http://localhost:3000/applications', application)
+        axios.post('https://career-code-server-pi-lovat.vercel.app/applications', application)
             .then(res => {
                 console.log(res.data)
-                if(res.data.insertedId){
+                if (res.data.insertedId) {
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
                         title: "Your application has been submitted",
                         showConfirmButton: false,
                         timer: 1500
-                      });
+                    });
                 }
             })
             .catch(error => {
